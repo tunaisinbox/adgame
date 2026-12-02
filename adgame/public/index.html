@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>広告バスター</title>
+<style>
+  :root { --bg:#eceff4; --panel:#fff; --line:#d5d9e0; --text:#222; --sub:#777; --accent:#e8453c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --panel:#1f2227; --line:#32363d; --text:#eee; --sub:#999; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:"Hiragino Sans","Noto Sans JP",sans-serif; display:flex; align-items:center; justify-content:center; padding:16px; }
+  .home { width:100%; max-width:520px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:32px 24px; text-align:center; }
+  .logo { font-size:14px; color:var(--sub); letter-spacing:.2em; }
+  h1 { margin:6px 0 4px; font-size:40px; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--sub); font-size:14px; margin:0 0 24px; }
+  .play { display:block; background:var(--accent); color:#fff; text-decoration:none; font-size:20px; font-weight:bold; padding:16px; border-radius:10px; }
+  .play:active { transform:scale(.98); }
+  .best { margin:18px 0 0; font-size:14px; color:var(--sub); }
+  .best b { color:var(--accent); font-size:20px; }
+  .how { margin:24px 0 0; padding:16px; border:1px dashed var(--line); border-radius:10px; text-align:left; font-size:13px; line-height:1.8; }
+  .how h2 { margin:0 0 6px; font-size:14px; }
+  .how ul { margin:0; padding-left:18px; }
+  .ad { margin-top:20px; min-height:60px; display:flex; align-items:center; justify-content:center; }
+  footer { margin-top:16px; font-size:11px; color:var(--sub); }
+</style>
+</head>
+<body>
+  <div class="home">
+    <div class="logo">AD BUSTER</div>
+    <h1>広告<span>バスター</span></h1>
+    <p class="lead">広告だらけの世界で、✕を押しまくれ</p>
+
+    <a class="play" href="/game/ad-buster/">ゲームスタート</a>
+    <p class="best">ベストスコア <b id="best">0</b></p>
+
+    <div class="how">
+      <h2>あそびかた</h2>
+      <ul>
+        <li>出てくる偽広告の「✕」を押して閉じる(1個 +10点)</li>
+        <li>広告が15個たまったらゲームオーバー</li>
+        <li>緑の「閉じる」ボタンは罠。本物の✕は小さい</li>
+      </ul>
+    </div>
+
+    <!-- ▼ ホーム用の広告(admax など)を置くならここ -->
+    <div class="ad"></div>
+    <!-- ▲ -->
+
+    <footer>※ ゲーム内の広告は偽物です。ページ周りの広告は本物です。</footer>
+  </div>
+<script>
+  try {
+    var b = parseInt(localStorage.getItem('adbuster_best'), 10) || 0;
+    document.getElementById('best').textContent = b;
+  } catch (e) {}
+</script>
+</body>
+</html>
